@@ -28,10 +28,11 @@ export default function WorkspacePanel({ onClose }: { onClose: () => void }) {
         if (Array.isArray(parsed) && parsed.length === 4) setAccounts(parsed);
       }
     } catch { /* Recover with an empty local workspace if stored data is invalid. */ }
+    finally { setLoaded(true); }
   }, []);
 
-  useEffect(() => { localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects)); }, [projects]);
-  useEffect(() => { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }, [accounts]);
+  useEffect(() => { if (loaded) localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects)); }, [projects, loaded]);
+  useEffect(() => { if (loaded) localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }, [accounts, loaded]);
 
   const selected = projects.find((p) => p.id === activeProject);
   const availableCount = useMemo(() => accounts.filter((a) => a.status === "available").length, [accounts]);
