@@ -1,85 +1,60 @@
 # ClaudeHub
 
-ClaudeHub is a Claude-inspired personal AI workspace built with Next.js. It provides a chat interface using the official Anthropic API, local conversation history, project context notes, and a manual tracker for four separate Claude.ai subscriptions.
+ClaudeHub is a **free, local-first workspace** for people who use multiple Claude.ai accounts. It saves your prompts, copied Claude replies, project notes, and handoff context on your own device.
 
-## Important account boundary
+**No Anthropic API key. No API billing. No paid service.** ClaudeHub does not generate AI responses itself. You use the official Claude.ai website for that, while ClaudeHub keeps your work organised and ready to carry between accounts.
 
-ClaudeHub does **not** sign in to Claude.ai consumer accounts, reuse browser sessions, scrape usage, or automatically rotate consumer subscription logins. Subscription allowances remain separate. The A/B/C/D screen is a manual status and reset-time tracker only.
+## What it does
 
-The chat uses the Anthropic API. API billing is separate from Claude.ai subscriptions. Multiple API keys can be configured for server-side failover; this does not combine subscription allowances or guarantee extra quota.
+- Save work sessions locally in your browser
+- Save your own prompts/notes and paste Claude's replies into the same archive
+- Copy a session handoff and paste it into another Claude account
+- Export individual sessions as Markdown and all saved sessions as JSON
+- Keep reusable project instructions and progress notes
+- Manually track the status/reset notes for four Claude.ai accounts
+- Launch four separate Google Chrome profiles using the included Windows launcher files
+- No API key, server-side AI proxy, paid API, or account-password storage
 
-## Included
+## Four Claude accounts on Windows
 
-- Responsive Claude-inspired chat workspace
-- Current Claude API model selector (Sonnet 5.5, Opus 5.5, Fable 5.2, Haiku 5.5)
-- Thinking-effort selector
-- Browser-local conversation history and JSON export
-- Project workspace with reusable instructions and progress notes
-- Manual A/B/C/D account status and reset-time tracker
-- Copyable project context handoff for continuing work in another account
-- Markdown export for individual project context
-- Server-side Anthropic API route; API keys are never exposed to the browser
-- API-key failover for authentication, rate-limit, and temporary server errors
-- GitHub Actions build check
+ClaudeHub does not sign into Claude.ai, read cookies, scrape usage, or automatically rotate accounts. Each Claude account stays in its own normal Chrome profile.
 
-## Requirements
+1. In Chrome, create four profiles and sign into one Claude.ai account in each profile.
+2. The included launchers expect these Chrome profile folders:
+   - Account A: `Default`
+   - Account B: `Profile 1`
+   - Account C: `Profile 2`
+   - Account D: `Profile 3`
+3. If Chrome created profiles in a different order, adjust the `--profile-directory` value in the matching `.bat` file inside `launchers`.
+4. Double-click `launchers/open-account-a.bat`, `open-account-b.bat`, `open-account-c.bat`, or `open-account-d.bat` to open Claude.ai in that profile.
+5. Keep ClaudeHub open in your main browser profile. Copy a session handoff from ClaudeHub, open the desired account launcher, and paste the handoff into Claude.ai.
 
-- Node.js 20.9 or newer
-- npm
-- An Anthropic API key for live Claude responses
+The launcher files only open Chrome with a selected profile and the Claude.ai URL. They do not inspect or modify account data. Claude's own usage limits and reset times are controlled by Anthropic and are not combined by ClaudeHub.
 
-## Run on Windows
+## Run locally on Windows
 
-1. Install Node.js 20 LTS or newer from https://nodejs.org/ (choose the LTS installer).
-2. Open Command Prompt or PowerShell.
-3. Clone the repository:
+Requirements: Node.js 20.9 or newer and Git.
 
-   ```powershell
-   git clone https://github.com/pluvv/ClaudeHub.git
-   cd ClaudeHub
-   ```
+```powershell
+git clone https://github.com/pluvv/ClaudeHub.git
+cd ClaudeHub
+npm.cmd install
+npm.cmd run dev
+```
 
-4. Install dependencies:
+Open http://localhost:3000. Keep the terminal open while using ClaudeHub. Press Ctrl+C in the terminal to stop it.
 
-   ```powershell
-   npm install
-   ```
+If PowerShell blocks `npm.ps1`, use `npm.cmd` as shown above. There is no need to change PowerShell's execution policy.
 
-5. Copy the environment template:
+## Local storage and backups
 
-   ```powershell
-   Copy-Item .env.example .env.local
-   ```
+Saved work sessions, project notes, and account tracker values are stored in browser local storage on the current device and browser profile. They are not uploaded to ClaudeHub or synced to other devices. Export important work regularly. Clearing browser data can remove the local archive.
 
-6. Open `.env.local` in Notepad and replace the placeholder with your Anthropic API key. Keep the key private; never paste it into GitHub or chat.
+The ClaudeHub workspace itself does not need to be opened in all four Chrome profiles. Keep it in one main profile and use the launcher files for the four Claude.ai profiles.
 
-7. Start the development server:
+## Privacy and safety
 
-   ```powershell
-   npm run dev
-   ```
-
-8. Open http://localhost:3000 in your browser.
-
-Stop the server with Ctrl+C in the terminal.
-
-## Environment variables
-
-| Variable | Purpose |
-| --- | --- |
-| `ANTHROPIC_API_KEYS` | One or more comma-separated Anthropic API keys; server-side only |
-| `ANTHROPIC_DEFAULT_MODEL` | Optional default model ID from the model list in `app/api/chat/route.ts` |
-
-Keep real keys in `.env.local` locally and in your hosting provider's encrypted environment settings in production. Never commit `.env.local`.
-
-## Data and privacy
-
-Conversations, projects, and account tracker values are stored in the browser's local storage on the current device and browser. They do not currently sync across devices or users. Export important chats and project context regularly. Do not use this early version on a shared device for sensitive information.
-
-## Current limitations / next deployment work
-
-- No user login or cloud database yet; local browser storage is the current persistence layer.
-- No automatic access to Claude.ai subscription usage or account switching.
-- Live responses require an Anthropic API key and API billing.
-- Production hosting still needs to be configured with a server runtime and the API key stored as a server-side secret.
-- Do not deploy this early version as a public, unrestricted app: user authentication, request rate limiting, and cloud database protections must be added before exposing an API key-backed endpoint to the internet.
+- Never enter your Claude passwords or verification codes into ClaudeHub.
+- Never copy browser cookies or session tokens into the project.
+- Do not commit private account information or local backup files.
+- The app is intended to run on your own computer at localhost.
