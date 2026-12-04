@@ -5,7 +5,7 @@ import WorkspacePanel from "./components/WorkspacePanel";
 import {
   ArrowUp, ChevronDown, CircleHelp, Command, FolderPlus, Menu, MessageSquare,
   MoreHorizontal, PanelLeftClose, Plus, Search, Settings2, Sparkles, SquarePen,
-  Trash2, X
+  Trash2, X, Users
 } from "lucide-react";
 
 type Message = { role: "user" | "assistant"; content: string };
