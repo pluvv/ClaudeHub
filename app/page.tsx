@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import WorkspacePanel from "./components/WorkspacePanel";
 import {
-  ArrowUp, BookOpen, ChevronDown, Copy, ExternalLink, FolderPlus, Menu,
+  ArrowUp, BookOpen, Copy, ExternalLink, FolderPlus, Menu,
   MessageSquare, MoreHorizontal, PanelLeftClose, Plus, Search, Sparkles,
   SquarePen, Trash2, Users, X, Download
 } from "lucide-react";
