@@ -47,3 +47,22 @@
 .context-steps span{width:22px;height:22px;border-radius:7px;background:#f0e3db;color:#a45c3e;display:grid;place-items:center;font-weight:700}
 .workspace-notice{display:flex;align-items:center;justify-content:center;gap:7px;color:#497a57;font-size:11px}
 @media(max-width:650px){.workspace-overlay{padding:8px}.workspace-panel{padding:16px;max-height:96dvh}.workspace-panel-header h2{font-size:21px}.workspace-tabs{gap:2px}.workspace-tab{padding:8px 7px;font-size:10px}.project-layout{grid-template-columns:1fr}.project-list{max-height:120px}.tracked-account{grid-template-columns:30px minmax(0,1fr) 125px}.tracked-account input{grid-column:2/4}.project-create{flex-wrap:wrap}.project-create input{flex-basis:100%}}
+
+/* Free local-first workspace controls */
+.open-claude-button{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #d8c0b3;background:#fff8f4;color:#a65d40;border-radius:8px;text-decoration:none;font-size:10px;font-weight:700}
+.open-claude-button:hover{background:#f5e8e0}
+.entry-role-switch{display:flex;gap:6px;margin:0 0 9px}
+.role-choice{border:1px solid #e9e5de;background:#faf9f6;color:#858078;border-radius:7px;padding:6px 9px;font-size:10px}
+.role-choice.selected{border-color:#d8b8a8;background:#f7ece6;color:#a65d40;font-weight:700}
+.local-save-label{display:flex;align-items:center;gap:7px;color:#89847b;font-size:10px}
+.local-save-label .connection-dot{width:6px;height:6px}
+.welcome-actions,.session-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.welcome-actions{margin-top:22px}
+.session-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 27px;padding-bottom:16px;border-bottom:1px solid #eae6df}
+.session-heading h2{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.6px;margin:0;color:#37332d}
+.session-heading .eyebrow{margin-bottom:7px}
+.session-actions{justify-content:flex-end}
+.session-actions .primary-button,.session-actions .secondary-button{display:inline-flex;align-items:center;gap:6px}
+.local-notice{max-width:790px;margin:0 auto 12px;padding:10px 12px;border:1px solid #d7e5d8;background:#f1f7f1;color:#52745a;border-radius:8px;font-size:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.local-notice button{border:0;background:transparent;color:inherit;display:grid;place-items:center}
+@media(max-width:600px){.topbar-right{gap:5px}.open-claude-button{font-size:9px;padding:7px 8px}.session-heading{align-items:flex-start;flex-direction:column}.session-actions{justify-content:flex-start}.welcome-actions{gap:7px}.welcome-actions button{font-size:9px}}
