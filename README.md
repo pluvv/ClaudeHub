@@ -82,3 +82,4 @@ Conversations, projects, and account tracker values are stored in the browser's 
 - No automatic access to Claude.ai subscription usage or account switching.
 - Live responses require an Anthropic API key and API billing.
 - Production hosting still needs to be configured with a server runtime and the API key stored as a server-side secret.
+- Do not deploy this early version as a public, unrestricted app: user authentication, request rate limiting, and cloud database protections must be added before exposing an API key-backed endpoint to the internet.
