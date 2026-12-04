@@ -1,65 +1,84 @@
 # ClaudeHub
 
-A Claude-inspired workspace for conversations, model selection, thinking effort, local chat history, and secure Anthropic API access.
+ClaudeHub is a Claude-inspired personal AI workspace built with Next.js. It provides a chat interface using the official Anthropic API, local conversation history, project context notes, and a manual tracker for four separate Claude.ai subscriptions.
 
 ## Important account boundary
 
-ClaudeHub does **not** sign in to Claude.ai consumer accounts, reuse browser sessions, or rotate consumer subscription logins. Anthropic API access is separate from Claude.ai subscription allowances and is billed according to API usage.
+ClaudeHub does **not** sign in to Claude.ai consumer accounts, reuse browser sessions, scrape usage, or automatically rotate consumer subscription logins. Subscription allowances remain separate. The A/B/C/D screen is a manual status and reset-time tracker only.
 
-The workspace includes a place to manage conversations and an API-key failover foundation. If multiple API keys are configured, ClaudeHub can try the next configured key after authentication, rate-limit, or temporary server errors. This is API-key failover, not subscription pooling.
+The chat uses the Anthropic API. API billing is separate from Claude.ai subscriptions. Multiple API keys can be configured for server-side failover; this does not combine subscription allowances or guarantee extra quota.
+
+## Included
+
+- Responsive Claude-inspired chat workspace
+- Current Claude API model selector (Sonnet 5.5, Opus 5.5, Fable 5.2, Haiku 5.5)
+- Thinking-effort selector
+- Browser-local conversation history and JSON export
+- Project workspace with reusable instructions and progress notes
+- Manual A/B/C/D account status and reset-time tracker
+- Copyable project context handoff for continuing work in another account
+- Markdown export for individual project context
+- Server-side Anthropic API route; API keys are never exposed to the browser
+- API-key failover for authentication, rate-limit, and temporary server errors
+- GitHub Actions build check
 
 ## Requirements
 
-- Node.js 20.9+
-- An Anthropic API key for live responses
+- Node.js 20.9 or newer
+- npm
+- An Anthropic API key for live Claude responses
 
-## Run locally
+## Run on Windows
 
-1. Clone this repository.
-2. Install dependencies:
+1. Install Node.js 20 LTS or newer from https://nodejs.org/ (choose the LTS installer).
+2. Open Command Prompt or PowerShell.
+3. Clone the repository:
 
-   ```bash
+   ```powershell
+   git clone https://github.com/pluvv/ClaudeHub.git
+   cd ClaudeHub
+   ```
+
+4. Install dependencies:
+
+   ```powershell
    npm install
    ```
 
-3. Copy `.env.example` to `.env.local`.
-4. Put your Anthropic API key(s) in `ANTHROPIC_API_KEYS`. Separate multiple API keys with commas.
-5. Start the app:
+5. Copy the environment template:
 
-   ```bash
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
+
+6. Open `.env.local` in Notepad and replace the placeholder with your Anthropic API key. Keep the key private; never paste it into GitHub or chat.
+
+7. Start the development server:
+
+   ```powershell
    npm run dev
    ```
 
-6. Open http://localhost:3000.
+8. Open http://localhost:3000 in your browser.
+
+Stop the server with Ctrl+C in the terminal.
 
 ## Environment variables
 
 | Variable | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEYS` | One or more comma-separated Anthropic API keys. Server-side only. |
-| `ANTHROPIC_DEFAULT_MODEL` | Optional default model ID. |
+| `ANTHROPIC_API_KEYS` | One or more comma-separated Anthropic API keys; server-side only |
+| `ANTHROPIC_DEFAULT_MODEL` | Optional default model ID from the model list in `app/api/chat/route.ts` |
 
-Never commit real API keys. Keep them in `.env.local` locally and in your hosting provider's encrypted environment settings in production.
+Keep real keys in `.env.local` locally and in your hosting provider's encrypted environment settings in production. Never commit `.env.local`.
 
-## Current implementation
+## Data and privacy
 
-- Claude-inspired responsive chat workspace
-- Model selector for Sonnet, Opus, and Haiku
-- Thinking effort selector
-- Local browser conversation persistence
-- JSON conversation export
-- Server-side Anthropic API route
-- API-key failover across configured API keys
-- No consumer-account credential collection or session automation
+Conversations, projects, and account tracker values are stored in the browser's local storage on the current device and browser. They do not currently sync across devices or users. Export important chats and project context regularly. Do not use this early version on a shared device for sensitive information.
 
-## Planned next
+## Current limitations / next deployment work
 
-- Persistent database and user authentication
-- Projects and reusable project context
-- Manual A/B/C/D subscription tracker (status and reset notes only)
-- Import/export and portable context packs
-- Deployment configuration and automated checks
-
-## Privacy note
-
-Conversation history currently lives in the browser's local storage on the device where it was created. Do not use this early build for sensitive information on a shared device.
+- No user login or cloud database yet; local browser storage is the current persistence layer.
+- No automatic access to Claude.ai subscription usage or account switching.
+- Live responses require an Anthropic API key and API billing.
+- Production hosting still needs to be configured with a server runtime and the API key stored as a server-side secret.
