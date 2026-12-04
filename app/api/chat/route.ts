@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
   const model = body.model && FALLBACK_MODELS.includes(body.model)
     ? body.model
     : (process.env.ANTHROPIC_DEFAULT_MODEL && FALLBACK_MODELS.includes(process.env.ANTHROPIC_DEFAULT_MODEL) ? process.env.ANTHROPIC_DEFAULT_MODEL : FALLBACK_MODELS[0]);
-  const effort = ["low", "medium", "high"].includes(body.effort || "") ? body.effort : "high";
+  const effort = ["low", "medium", "high", "xhigh", "max"].includes(body.effort || "") ? body.effort : "high";
 
   let lastStatus = 502;
   let lastError = "The Anthropic API could not complete the request.";
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 4096,
+        max_tokens: 16000,
         output_config: { effort },
         messages,
       }),
