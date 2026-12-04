@@ -93,6 +93,46 @@ export default function Home() {
     setNotice("Saved on this device.");
   }
 
+  async function openClaudeWithPrompt() {
+    const content = input.trim();
+    if (!content) return;
+
+    // Open the official Claude site directly from the click, so popup blockers
+    // do not prevent the handoff. ClaudeHub never handles Claude credentials.
+    window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+
+    let targetId = activeId;
+    const existing = conversations.find((item) => item.id === targetId);
+    if (!existing) {
+      const item = makeConversation();
+      targetId = item.id;
+      setActiveId(item.id);
+      setConversations((items) => [{
+        ...item,
+        title: content.slice(0, 42) || "New work session",
+        messages: [{ role: "user", content }],
+      }, ...items]);
+    } else {
+      setConversations((items) => items.map((item) => item.id === targetId
+        ? {
+            ...item,
+            title: item.messages.length ? item.title : content.slice(0, 42) || "New work session",
+            updatedAt: Date.now(),
+            messages: [...item.messages, { role: "user", content }],
+          }
+        : item));
+    }
+
+    try {
+      await navigator.clipboard.writeText(content);
+      setNotice("Prompt saved and copied. Paste it into the Claude tab that just opened, then bring Claude's reply back here.");
+      setInput("");
+      setEntryRole("user");
+    } catch {
+      setNotice("Prompt saved and Claude opened. Clipboard access was blocked, so copy the saved prompt and paste it into Claude manually.");
+    }
+  }
+
   function deleteSession(id: string) {
     const remaining = conversations.filter((item) => item.id !== id);
     setConversations(remaining);
@@ -216,10 +256,13 @@ export default function Home() {
             <textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste a prompt, Claude response, or project note to save locally…" rows={3} />
             <div className="composer-footer">
               <div className="composer-controls"><span className="local-save-label"><span className="connection-dot" style={{ background: "#6b9b75" }} /> Stored in this browser</span></div>
-              <button className="send-button" type="submit" disabled={!input.trim()} aria-label="Save entry"><ArrowUp size={17} /></button>
+              <div className="composer-actions">
+                <button className="ask-claude-button" type="button" onClick={openClaudeWithPrompt} disabled={!input.trim()}><ExternalLink size={13} /> Ask Claude</button>
+                <button className="send-button" type="submit" disabled={!input.trim()} aria-label="Save entry" title="Save locally"><ArrowUp size={17} /></button>
+              </div>
             </div>
           </form>
-          <p className="composer-disclaimer">ClaudeHub stores your notes locally. Open Claude.ai separately for the actual AI conversation.</p>
+          <p className="composer-disclaimer">Ask Claude opens the official Claude website and copies your prompt. Paste it there, then save Claude's reply here. No API or extra billing.</p>
         </div>
       </section>
 
