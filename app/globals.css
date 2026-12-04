@@ -66,3 +66,10 @@
 .local-notice{max-width:790px;margin:0 auto 12px;padding:10px 12px;border:1px solid #d7e5d8;background:#f1f7f1;color:#52745a;border-radius:8px;font-size:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .local-notice button{border:0;background:transparent;color:inherit;display:grid;place-items:center}
 @media(max-width:600px){.topbar-right{gap:5px}.open-claude-button{font-size:9px;padding:7px 8px}.session-heading{align-items:flex-start;flex-direction:column}.session-actions{justify-content:flex-start}.welcome-actions{gap:7px}.welcome-actions button{font-size:9px}}
+
+
+/* Direct free handoff to the official Claude website */
+.composer-actions{display:flex;align-items:center;gap:8px}
+.ask-claude-button{height:31px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid #d8b8a8;border-radius:9px;background:#fff7f2;color:#a65d40;font-size:10px;font-weight:700}
+.ask-claude-button:hover:not(:disabled){background:#f4e5dc;border-color:#c99a83}
+.ask-claude-button:disabled{opacity:.45;cursor:not-allowed}
