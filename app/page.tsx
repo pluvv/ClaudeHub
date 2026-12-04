@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";\nimport WorkspacePanel from "./components/WorkspacePanel";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import WorkspacePanel from "./components/WorkspacePanel";
 import {
   ArrowUp, ChevronDown, CircleHelp, Command, FolderPlus, Menu, MessageSquare,
   MoreHorizontal, PanelLeftClose, Plus, Search, Settings2, Sparkles, SquarePen,
@@ -32,7 +33,8 @@ export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [settingsOpen, setSettingsOpen] = useState(false);\n  const [workspaceOpen, setWorkspaceOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -138,7 +140,8 @@ export default function Home() {
         <label className="search-box"><Search size={15} /><input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search conversations" /></label>
         <div className="nav-label">WORKSPACE</div>
         <button className="nav-item active"><MessageSquare size={16} /> Chats</button>
-        <button className="nav-item" onClick={() => setWorkspaceOpen(true)}><FolderPlus size={16} /> Projects</button>\n        <button className="nav-item" onClick={() => setWorkspaceOpen(true)}><Users size={16} /> Accounts A–D</button>
+        <button className="nav-item" onClick={() => setWorkspaceOpen(true)}><FolderPlus size={16} /> Projects</button>
+        <button className="nav-item" onClick={() => setWorkspaceOpen(true)}><Users size={16} /> Accounts A–D</button>
         <div className="history-heading"><span>RECENTS</span><MoreHorizontal size={16} /></div>
         <div className="conversation-list">
           {filtered.map((conversation) => <div key={conversation.id} className={conversation.id === activeId ? "conversation active-conversation" : "conversation"}>
@@ -218,7 +221,9 @@ export default function Home() {
         </div>
       </section>
 
-      {workspaceOpen && <WorkspacePanel onClose={() => setWorkspaceOpen(false)} />}\n\n      {settingsOpen && <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
+      {workspaceOpen && <WorkspacePanel onClose={() => setWorkspaceOpen(false)} />}
+
+      {settingsOpen && <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
         <section className="settings-modal" onClick={(event) => event.stopPropagation()}>
           <div className="modal-heading"><div><p className="eyebrow">PREFERENCES</p><h2>Workspace settings</h2></div><button className="icon-button" onClick={() => setSettingsOpen(false)}><X size={18} /></button></div>
           <div className="settings-section"><h3>API connection</h3><p>ClaudeHub connects through Anthropic’s official API. Your API key stays on the server and is never sent to the browser.</p><div className="status-row"><span className="status-indicator" /> Configure <code>ANTHROPIC_API_KEYS</code> in your environment</div></div>
