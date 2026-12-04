@@ -5,9 +5,10 @@ export const runtime = "nodejs";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const FALLBACK_MODELS = [
-  "claude-sonnet-4-5-20250929",
-  "claude-opus-4-1-20250805",
-  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5-5",
+  "claude-opus-5-5",
+  "claude-fable-5-2",
+  "claude-haiku-5-5",
 ];
 
 export async function POST(request: NextRequest) {
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
 
   const model = body.model && FALLBACK_MODELS.includes(body.model)
     ? body.model
-    : process.env.ANTHROPIC_DEFAULT_MODEL || FALLBACK_MODELS[0];
+    : (process.env.ANTHROPIC_DEFAULT_MODEL && FALLBACK_MODELS.includes(process.env.ANTHROPIC_DEFAULT_MODEL) ? process.env.ANTHROPIC_DEFAULT_MODEL : FALLBACK_MODELS[0]);
   const effort = ["low", "medium", "high"].includes(body.effort || "") ? body.effort : "high";
 
   let lastStatus = 502;
