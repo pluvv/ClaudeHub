@@ -96,7 +96,7 @@ export default function WorkspacePanel({ onClose }: { onClose: () => void }) {
 
         {tab === "accounts" && <div className="workspace-content">
           <div className="account-summary"><strong>{availableCount} of 4</strong><span>accounts marked available</span></div>
-          <p className="workspace-note">This is a manual tracker for your Claude.ai subscriptions. It does not sign in, read usage, switch browser sessions, or combine subscription allowances automatically.</p>
+          <p className="workspace-note">This tracker is manual. To keep four Claude logins separate, create four Chrome profiles, sign one Claude account into each, then use the matching launcher in the launchers folder. ClaudeHub never reads passwords, cookies, or account sessions.</p>
           <div className="account-tracker">{accounts.map((account) => <div className="tracked-account" key={account.id}>
             <div className="tracked-account-avatar">{account.label}</div><div className="tracked-account-copy"><strong>Account {account.label}</strong><span>Manual status</span></div>
             <select aria-label={`Account ${account.label} status`} value={account.status} onChange={(e) => setAccounts((items) => items.map((a) => a.id === account.id ? { ...a, status: e.target.value as Account["status"] } : a))}>
@@ -104,7 +104,7 @@ export default function WorkspacePanel({ onClose }: { onClose: () => void }) {
             </select>
             <input aria-label={`Account ${account.label} reset time`} type="datetime-local" value={account.resetAt} onChange={(e) => setAccounts((items) => items.map((a) => a.id === account.id ? { ...a, resetAt: e.target.value } : a))}/>
           </div>)}</div>
-          <p className="workspace-note">Reset times and status are notes you enter yourself; ClaudeHub cannot verify your subscription usage or reset schedule.</p>
+          <p className="workspace-note">The launcher files open Chrome profiles named Default, Profile 1, Profile 2 and Profile 3. Sign into the matching Claude account in each profile once. Status and reset times remain notes you enter yourself.</p>
         </div>}
 
         {tab === "context" && <div className="workspace-content context-content">
