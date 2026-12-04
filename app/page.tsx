@@ -212,7 +212,7 @@ export default function Home() {
                 </div>
                 <div className="dropdown-wrap">
                   <button type="button" className="effort-trigger" onClick={() => { setEffortMenu(!effortMenu); setModelMenu(false); }}>Thinking: {effort}<ChevronDown size={12} /></button>
-                  {effortMenu && <div className="dropdown-menu effort-dropdown">{["low", "medium", "high"].map((value) => <button type="button" className="dropdown-option compact-option" key={value} onClick={() => { setEffort(value); setEffortMenu(false); }}>{value}{effort === value && <span className="selected-check">✓</span>}</button>)}</div>}
+                  {effortMenu && <div className="dropdown-menu effort-dropdown">{["low", "medium", "high", "xhigh", "max"].map((value) => <button type="button" className="dropdown-option compact-option" key={value} onClick={() => { setEffort(value); setEffortMenu(false); }}>{value}{effort === value && <span className="selected-check">✓</span>}</button>)}</div>}
                 </div>
               </div>
               <button className="send-button" type="submit" disabled={!input.trim() || busy} aria-label="Send message"><ArrowUp size={17} /></button>
