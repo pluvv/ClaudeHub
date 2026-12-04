@@ -15,7 +15,7 @@ export default function WorkspacePanel({ onClose }: { onClose: () => void }) {
   const [accounts, setAccounts] = useState<Account[]>(DEFAULT_ACCOUNTS);
   const [activeProject, setActiveProject] = useState("");
   const [draftName, setDraftName] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState("");\n  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
