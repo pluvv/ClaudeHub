@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ClaudeHub — Your AI workspace",
-  description: "A focused workspace for Claude conversations, projects, and API usage.",
+  title: "ClaudeHub — Free local workspace",
+  description: "Save prompts, Claude replies, projects and handoffs locally while working across your Claude.ai accounts.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
